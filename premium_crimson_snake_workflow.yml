@@ -1,0 +1,31 @@
+name: Generate Crimson Snake
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate Crimson & Obsidian Snake SVG
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: smk0912
+          outputs: |
+            dist/snake.svg?color_snake=#ff1a1a&color_dots=#0d0d0d,#3d0000,#7a0000,#cc0000,#ff2a2a&color_dot_border=#1a0505
+
+      - name: Deploy Snake to Output Branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
