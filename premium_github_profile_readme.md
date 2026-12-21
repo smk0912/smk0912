@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Animated Crimson & Obsidian Header -->
-<img src="./header.svg" width="100%" alt="Sri Muthu Kannan V — Software & Salesforce Developer"/>
+<img src="./premium_header_banner.svg" width="100%" alt="Sri Muthu Kannan V — Software & Salesforce Developer"/>
 
 <br/>
 
